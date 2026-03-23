@@ -1,0 +1,33 @@
+{ extends 'electronics/base.html' }
+{ block title }Каталог{ endblock }
+
+{ block content }
+    <h2>Каталог товаров</h2>
+
+    <div class="catalog-layout">
+        <aside class="filters">
+            <h4>Категории</h4>
+            <ul>
+                { for cat in categories }
+                    <li><a href="{% url 'electronics:product_list_by_category' cat.slug %}">{{ cat.name }}</a></li>
+                { endfor }
+            </ul>
+        </aside>
+
+        <div class="product-grid">
+            { for product in products }
+                <div class="product-card">
+                    <a href="{{ product.get_absolute_url }}">
+                        { if product.image }
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        { endif }
+                        <h4>{{ product.name }}</h4>
+                        <p class="price">{{ product.price }} ₽</p>
+                    </a>
+                </div>
+            { empty }
+                <p>Товаров пока нет.</p>
+            { endfor }
+        </div>
+    </div>
+{ endblock }

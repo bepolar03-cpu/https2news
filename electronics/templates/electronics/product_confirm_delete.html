@@ -1,0 +1,12 @@
+{% extends 'electronics/base.html' %}
+{% block title %}Удаление товара{% endblock %}
+
+{% block content %}
+    <h2>Удалить товар "{{ object.name }}"?</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>Вы уверены, что хотите удалить этот товар?</p>
+        <button type="submit" class="btn">Да, удалить</button>
+        <a href="{{ object.get_absolute_url }}" class="btn">Отмена</a>
+    </form>
+{% endblock %}

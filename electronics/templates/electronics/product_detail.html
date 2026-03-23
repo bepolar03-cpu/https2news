@@ -1,0 +1,27 @@
+{% extends 'electronics/base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <div class="product-detail">
+        <div class="product-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <h2>{{ product.name }}</h2>
+            <p class="brand">Бренд: {{ product.brand.name|default:"Не указан" }}</p>
+            <p class="price">{{ product.price }} ₽</p>
+            <p class="stock">В наличии: {{ product.stock }} шт.</p>
+            <p class="description">{{ product.description|linebreaks }}</p>
+            <a href="#" class="btn">Купить</a>
+
+            {% if user.is_staff %}
+                <div class="admin-actions">
+                    <a href="{% url 'electronics:product_update' product.slug %}" class="btn">✏️ Редактировать</a>
+                    <a href="{% url 'electronics:product_delete' product.slug %}" class="btn">🗑️ Удалить</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
