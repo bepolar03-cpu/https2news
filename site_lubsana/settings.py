@@ -120,3 +120,7 @@ import os
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+ALLOWED_HOSTS = ['*']  # для учебного проекта
+# или более точно: ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'web', '192.168.26.131']
+
