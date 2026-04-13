@@ -1,4 +1,13 @@
-:443 {
+{
+    # Отключаем автоматический HTTPS (чтобы не пытался получить сертификат от Let's Encrypt)
+    auto_https off
+}
+
+localhost:443 {
     tls internal
     reverse_proxy web:8000
+}
+
+localhost:80 {
+    redir https://localhost{uri} permanent
 }

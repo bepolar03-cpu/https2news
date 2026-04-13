@@ -3,17 +3,16 @@ services:
   web:
     build: .
     container_name: django_app
-    volumes:
-      - .:/app
     expose:
       - "8000"
-  caddy:
-    image: caddy:latest
-    container_name: caddy_server
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_server
     ports:
       - "80:80"
       - "443:443"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
     depends_on:
       - web

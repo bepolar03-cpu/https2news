@@ -1,80 +1,30 @@
-System check identified some issues:
-
-WARNINGS:
-[33;1melectronics.Brand: (models.W042) Auto-created primary key used when not defining a primary key type, by default 'django.db.models.AutoField'.
-	HINT: Configure the DEFAULT_AUTO_FIELD setting or the ElectronicsConfig.default_auto_field attribute to point to a subclass of AutoField, e.g. 'django.db.models.BigAutoField'.[0m
-[33;1melectronics.Category: (models.W042) Auto-created primary key used when not defining a primary key type, by default 'django.db.models.AutoField'.
-	HINT: Configure the DEFAULT_AUTO_FIELD setting or the ElectronicsConfig.default_auto_field attribute to point to a subclass of AutoField, e.g. 'django.db.models.BigAutoField'.[0m
-[33;1melectronics.Product: (models.W042) Auto-created primary key used when not defining a primary key type, by default 'django.db.models.AutoField'.
-	HINT: Configure the DEFAULT_AUTO_FIELD setting or the ElectronicsConfig.default_auto_field attribute to point to a subclass of AutoField, e.g. 'django.db.models.BigAutoField'.[0m
 [
-{
-  "model": "electronics.category",
-  "pk": 4,
-  "fields": {
-    "name": "SAMSUNG",
-    "slug": "samsung",
-    "image": "categories/Снимок_экрана_2026-04-07_000900.png"
+  {
+    "model": "electronics.category",
+    "pk": 1,
+    "fields": {
+      "name": "Розетки",
+      "slug": "rozetki"
+    }
+  },
+  {
+    "model": "electronics.category",
+    "pk": 2,
+    "fields": {
+      "name": "Выключатели",
+      "slug": "vyklyuchateli"
+    }
+  },
+  {
+    "model": "electronics.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Розетка двойная",
+      "slug": "rozetka-dvoynaya",
+      "price": "500.00",
+      "stock": 100,
+      "available": true
+    }
   }
-},
-{
-  "model": "electronics.category",
-  "pk": 5,
-  "fields": {
-    "name": "APPLE",
-    "slug": "apple",
-    "image": "categories/Снимок_экрана_2026-04-07_003554.png"
-  }
-},
-{
-  "model": "electronics.product",
-  "pk": 3,
-  "fields": {
-    "category": 4,
-    "brand": 4,
-    "name": "ПОСУДОМОЙКА",
-    "slug": "posudomojka",
-    "image": "products/Снимок_экрана_2026-04-07_003238.png",
-    "description": "",
-    "price": "80000.00",
-    "stock": 200,
-    "available": true,
-    "created": "2026-04-06T16:35:18.551Z",
-    "updated": "2026-04-06T16:35:18.551Z"
-  }
-},
-{
-  "model": "electronics.product",
-  "pk": 4,
-  "fields": {
-    "category": 4,
-    "brand": 4,
-    "name": "Смартфон S50",
-    "slug": "smartfon-s50",
-    "image": "products/Снимок_экрана_2026-04-07_003417.png",
-    "description": "БРАТ ПОКУПАЙ НЕ ПОЖАЛЕЕШЬ",
-    "price": "200000.00",
-    "stock": 999,
-    "available": true,
-    "created": "2026-04-06T16:37:08.688Z",
-    "updated": "2026-04-06T16:37:08.688Z"
-  }
-},
-{
-  "model": "electronics.product",
-  "pk": 5,
-  "fields": {
-    "category": 5,
-    "brand": 5,
-    "name": "ТЕЛЕФОН APPLE",
-    "slug": "telefon-apple",
-    "image": "products/Снимок_экрана_2026-04-07_003736.png",
-    "description": "",
-    "price": "200000.00",
-    "stock": 300,
-    "available": true,
-    "created": "2026-04-06T16:40:17.292Z",
-    "updated": "2026-04-06T16:40:17.292Z"
-  }
-}
 ]
